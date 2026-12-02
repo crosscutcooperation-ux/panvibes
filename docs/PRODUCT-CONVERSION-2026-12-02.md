@@ -27,7 +27,7 @@ Updated homepage sourcing text and statistics, footer, contact page, product and
 - Browser checks cover phone (390 px) and desktop (1440 px), the four ad landing pages, five-field product popups, unchanged full contact form, WhatsApp prefills, consented GA script and gclid retention.
 - An intercepted submission check confirms no lead event on browser validation, server rejection, missing reference or pending request; successful confirmed references emit `generate_lead` once, including `enquiry_ref`. Retrying the same reference does not count twice.
 - Browser checks create no actual enquiry, notification email or external analytics event.
-- Existing responsive product images are retained. The hero image loads eagerly with high fetch priority; lower product images retain native lazy loading. Compact mobile hero content and small certification assets reduce unnecessary initial image transfer.
+- The four ad landing heroes use precompressed, versioned WebP assets (640 px mobile / 1280 px desktop) served directly by Nginx, avoiding runtime resizing. Hero images load eagerly with high fetch priority; lower product images retain native lazy loading. Compact mobile hero content and small certification assets reduce unnecessary initial image transfer.
 - These checks do not prove receipt in GA4 or Google Ads. The SEO team should use Tag Assistant / GA4 DebugView for one legitimate, consented submission, verify key-event/import settings and avoid configuring a second duplicate GA4 event through GTM.
 - Analytics remains consent-controlled. Click/session differences alone do not establish slow loading. A universal under-three-second mobile load time is not guaranteed by this release.
 

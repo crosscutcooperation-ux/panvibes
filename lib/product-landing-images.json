@@ -1,0 +1,18 @@
+{
+  "ginger": {
+    "mobile": "/images/products/landing-ginger-mobile-19a07332cedf.webp",
+    "desktop": "/images/products/landing-ginger-desktop-99ddb553be7d.webp"
+  },
+  "turmeric-powder": {
+    "mobile": "/images/products/landing-turmeric-powder-mobile-d5174341fb79.webp",
+    "desktop": "/images/products/landing-turmeric-powder-desktop-0e029f76e0a3.webp"
+  },
+  "moringa": {
+    "mobile": "/images/products/landing-moringa-mobile-45ba20273761.webp",
+    "desktop": "/images/products/landing-moringa-desktop-35e9ec9c1299.webp"
+  },
+  "makhana": {
+    "mobile": "/images/products/landing-makhana-mobile-2b0b9e94f5a3.webp",
+    "desktop": "/images/products/landing-makhana-desktop-d67385b68b3c.webp"
+  }
+}

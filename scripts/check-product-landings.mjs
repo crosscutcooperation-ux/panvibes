@@ -13,6 +13,7 @@ try {
    await page.goto(`${base}/products/${slug}?gclid=PV-VERIFY`);
    if(await page.getByRole('button',{name:'Accept all',exact:true}).isVisible()) await page.getByRole('button',{name:'Accept all',exact:true}).click();
    await page.locator('.product-certification-logos img').last().waitFor();
+   await page.waitForFunction(() => [...document.querySelectorAll('.buyer-hero-photo img, .product-certification-logos img')].every(img => img.complete && img.naturalWidth > 0));
    assert.equal(await page.locator('.product-certification-logos img').count(),7);
    const wa=new URL(await page.locator('.support-whatsapp').getAttribute('href'));
    assert.ok(wa.searchParams.get('text').includes("Hi, I'd like a quote for"));

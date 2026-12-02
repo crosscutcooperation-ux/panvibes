@@ -78,7 +78,7 @@ export const services = [
 export const stats = [
   { value: 10, suffix: "+", label: "Product categories", description: "A portfolio of agro products, food, nutraceutical ingredients and specialty chemicals." },
   { value: 25, suffix: "+", label: "Subproduct categories", description: "Explore dehydrated produce, spices, dry fruits, snacks and more in our catalogue." },
-  { value: "Worldwide", suffix: "", label: "Shipping coverage", description: "Primary focus: India, UK, USA, Europe & UAE." },
+  { value: "∞", suffix: "", label: "Worldwide shipping", description: "Primary focus: India, UK, USA, Europe & UAE." },
   { value: 5, suffix: "+", label: "Services provided", description: "Export, import, transport, document verification and freight forwarding support." },
 ];
 export const industries = [

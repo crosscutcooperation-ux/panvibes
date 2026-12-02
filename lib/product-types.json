@@ -164,6 +164,10 @@
             "4% Curcumin",
             "5% Curcumin"
           ]
+        },
+        {
+          "name": "Ginger",
+          "grades": []
         }
       ]
     },

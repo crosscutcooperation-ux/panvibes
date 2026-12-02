@@ -16,7 +16,7 @@ export const company = {
     "Dehydrated vegetables, spices, moringa, makhana and fruit powders for international B2B buyers.",
   tagline: "Faster. Reliable. Global.",
   overview: [
-    "PanVibes Exim connects Indian suppliers with buyers in India, the UK, the USA, Europe and the UAE, supporting food, nutrition, wellness and sustainable agriculture businesses.",
+    "PanVibes Exim connects Indian suppliers with buyers worldwide, with primary focus on India, UK, USA, Europe & UAE, supporting food, nutrition, wellness and sustainable agriculture businesses.",
     "Our portfolio spans dehydrated agro products, nutraceutical ingredients, organic commodities, specialty chemicals and spices. We work with certified farms, manufacturing partners and formulation facilities, with a focus on purity, traceability and consistent quality.",
     "From sourcing to shipment, our approach combines innovation and integrity with timely delivery, regulatory compliance and lasting business relationships.",
   ],
@@ -78,7 +78,7 @@ export const services = [
 export const stats = [
   { value: 10, suffix: "+", label: "Product categories", description: "A portfolio of agro products, food, nutraceutical ingredients and specialty chemicals." },
   { value: 25, suffix: "+", label: "Subproduct categories", description: "Explore dehydrated produce, spices, dry fruits, snacks and more in our catalogue." },
-  { value: shippingMarkets.length, suffix: "+", label: "Shipping markets", description: "Shipping only to India, the UK, the USA, Europe and the UAE." },
+  { value: "Worldwide", suffix: "", label: "Shipping coverage", description: "Primary focus: India, UK, USA, Europe & UAE." },
   { value: 5, suffix: "+", label: "Services provided", description: "Export, import, transport, document verification and freight forwarding support." },
 ];
 export const industries = [

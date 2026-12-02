@@ -9,7 +9,7 @@ const services = [
   {
     id: 'export', title: 'Export Solutions', image: '/images/photos/logistics.webp', alt: 'Cargo and pallets prepared for international export',
     summary: 'India / UK / USA / Europe / UAE.',
-    description: 'Streamline your international shipments with our comprehensive export solutions. We handle documentation, customs clearance and logistics coordination for delivery to India, the UK, the USA, Europe and the UAE only.',
+    description: 'Streamline your international shipments with our comprehensive export solutions. We handle documentation, customs clearance and logistics coordination for worldwide delivery, with primary focus on India, UK, USA, Europe & UAE.',
     features: ['Customs clearance', 'Documentation support', 'Logistics coordination', 'Global network', 'Quality assurance'],
   },
   {

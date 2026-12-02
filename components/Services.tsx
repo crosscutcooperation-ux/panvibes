@@ -205,7 +205,7 @@ export default function Journey() {
           <div className="motion-globe"><Globe active={globeActive} prepare={globeWarm&&!staticView} onPrepared={globePrepared} onFailure={globeFallback}/></div>
           <div className="motion-world-copy">
             <p className="eyebrow">PanVibes Exim</p>
-            <p className="transit-description">We ship only to India, the UK, the USA, Europe and the UAE.</p>
+            <p className="transit-description">We serve buyers worldwide, with primary focus on India, UK, USA, Europe & UAE.</p>
             <h2 id="transit-title">Total transit<br/>guidelines.</h2>
             <div className="transit-destinations mono">{destinations.map(([name])=><span key={name}>{name}</span>)}</div>
             <div className="transit-count"><strong>{stats[2].value}{stats[2].suffix && <sup>{stats[2].suffix}</sup>}</strong><span>{stats[2].label}</span></div>

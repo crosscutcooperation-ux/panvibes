@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-export const alt = 'PanVibes Exim — B2B food ingredients for India, UK, USA, Europe and UAE';
+export const alt = 'PanVibes Exim — B2B food ingredients for buyers worldwide';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export default function OpenGraphImage() {

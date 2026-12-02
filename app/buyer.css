@@ -124,3 +124,26 @@
  .chemical-table td { padding-left:8px;padding-right:8px;font-size:13px; }
  .chemical-table td a,.chemical-table td button { gap:7px;min-height:60px; }
 }
+
+/* Compact product landing hero keeps the offer and trust badges together. */
+.product-landing-hero { gap:3vw;align-items:start; }
+.buyer-product-page .product-landing-hero h1 { font-size:clamp(30px,3.2vw,48px);margin-bottom:16px; }
+.product-landing-hero .buyer-intro { font-size:15px;line-height:1.65; }
+.product-landing-hero .buyer-actions { margin-top:18px;gap:10px; }
+.product-landing-hero .buyer-button { padding:12px 17px; }
+.product-certifications { margin-top:20px; }
+.product-certification-logos { display:flex;flex-wrap:wrap;gap:14px; }
+.product-certification-logos>div { display:grid;justify-items:center;align-content:end;gap:6px; }
+.product-certification-logos img { width:auto;height:37px;max-width:64px;object-fit:contain; }
+.product-certification-logos span { font:10px/1.4 Helvetica,sans-serif; }
+.enquiry-global-button.product-quote-shortcut { background:#104e87;color:#fff;max-width:calc(100vw - 28px); }
+.enquiry-success-message { font-weight:600;font-size:17px; }
+@media(max-width:991px) {
+ .product-landing-hero { grid-template-columns:1fr;gap:26px;padding-bottom:30px; }
+ .product-landing-hero .buyer-hero-photo { max-height:280px;aspect-ratio:1.8; }
+ .buyer-product-page:has(.product-landing-hero) .buyer-breadcrumb { margin-bottom:22px; }
+ .product-landing-hero .buyer-button { font-size:12px; }
+ .product-certification-logos { gap:10px; }
+ .product-certification-logos img { height:30px;max-width:52px; }
+ .product-certification-logos span { font-size:9px; }
+}

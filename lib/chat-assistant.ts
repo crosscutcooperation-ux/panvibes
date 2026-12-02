@@ -12,7 +12,7 @@ export function answerEnquiry(message: string): AssistantReply {
     ?? (query.includes('fox nut') ? exportProducts.find(item => item.slug === 'makhana') : undefined);
   const contactLink = { label: 'Prepare an enquiry', href: `/contact${product ? `?product=${encodeURIComponent(product.name)}` : ''}` };
   if (/\b(ship|ships|shipping|deliver|destinations?|countries|markets?)\b|\b(canada|australia|new zealand|singapore|africa|asia)\b/.test(query)) return {
-    text: `${shippingCoverage} We do not offer shipping outside these markets. For Europe, include the delivery country and city. Product eligibility, packaging, documentation and logistics are reviewed for each order.`, links: [{ label: 'Shipping destinations & packaging', href: '/export-from-india' }, contactLink],
+    text: `${shippingCoverage} For Europe, include the delivery country and city. Product eligibility, packaging, documentation and logistics are reviewed for each order.`, links: [{ label: 'Shipping destinations & packaging', href: '/export-from-india' }, contactLink],
   };
   if (/price|cost|moq|minimum|stock|available|availability|lead time|delivery date/.test(query)) return {
     text: 'The minimum order quantity is 50 kg. Price, stock and lead time need confirmation from our export team. Include the product, grade, quantity, packaging and delivery country so they can review your requirement.', links: [contactLink],

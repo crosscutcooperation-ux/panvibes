@@ -13,7 +13,7 @@ export default function ContactPage(){
   return <SiteMotion><div className="contact-page">
     <main className="contact-main">
       <section className="contact-intro" aria-labelledby="contact-title">
-        <div className="contact-heading"><p className="mono">India / UK / USA / Europe / UAE</p><h1 id="contact-title"><span className="contact-word-get">Get</span> <span className="contact-word-in">in</span><br/><span className="contact-word-touch">touch</span><i>.</i></h1><p className="contact-intro-note">Your next opportunity<br/>starts with a conversation.</p></div>
+        <div className="contact-heading"><p className="mono">Worldwide · Primary: India / UK / USA / Europe / UAE</p><h1 id="contact-title"><span className="contact-word-get">Get</span> <span className="contact-word-in">in</span><br/><span className="contact-word-touch">touch</span><i>.</i></h1><p className="contact-intro-note">Your next opportunity<br/>starts with a conversation.</p></div>
         <ContactMap/>
       </section>
       <section className="contact-details" aria-label="Contact information and enquiry form">

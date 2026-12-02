@@ -28,7 +28,7 @@ export default function AboutPage() {
                       <h2 id="company-title" className="split" data-wow-delay=".2s"><span className="company-title-accent">Global</span> Export Import Organization</h2>
       
                       <p className="wow fadeInUp" data-wow-delay=".6s">
-                        PanVibes Exim Pvt. Ltd. is shaping the future of global trade by connecting trusted Indian supply excellence with buyers in India, the UK, the USA, Europe and the UAE who demand quality, consistency and innovation. We are more than an export company. We are a solutions partner for industries in food, nutrition, wellness and sustainable agriculture.
+                        PanVibes Exim Pvt. Ltd. is shaping the future of global trade by connecting trusted Indian supply excellence with buyers worldwide, with primary focus on India, UK, USA, Europe & UAE who demand quality, consistency and innovation. We are more than an export company. We are a solutions partner for industries in food, nutrition, wellness and sustainable agriculture.
                         </p>
       
                       <p className="wow fadeInUp" data-wow-delay=".6s">

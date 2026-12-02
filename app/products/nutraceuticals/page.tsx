@@ -50,7 +50,7 @@ export default function NutraceuticalsPage() {
       </div>
     </section>)}
     <section className="buyer-section buyer-panel">
-      <p className="buyer-eyebrow">India / UK / USA / Europe / UAE</p>
+      <p className="buyer-eyebrow">Worldwide · Primary: India / UK / USA / Europe / UAE</p>
       <h2>Plan your bulk order.</h2>
       <p>Discuss bulk or custom packaging, sample requirements, delivery destination and FOB / CIF / DDP terms. Availability, origin, minimum order quantity and documentation are confirmed for the selected product in your quotation.</p>
       <div className="buyer-resource-links"><Link href="/quality">Quality &amp; documentation ↗</Link><Link href="/export-from-india">Packaging &amp; export ↗</Link></div>

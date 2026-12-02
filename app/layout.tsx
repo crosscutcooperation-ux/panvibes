@@ -24,7 +24,7 @@ import './loading.css';
 import './navigation-loading.css';
 import ShipCursor from '@/components/ShipCursor';
 import EnquiryProvider from '@/components/EnquiryProvider';
-import EnquiryButton from '@/components/EnquiryButton';
+import FloatingEnquiryButton from '@/components/FloatingEnquiryButton';
 import Analytics from '@/components/Analytics';
 
 export const viewport: Viewport = {
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body><Analytics/><ShipCursor/><EnquiryProvider><StructuredData data={organizationSchema}/><Navbar/>{children}<EnquiryButton className="enquiry-global-button">Enquiry ↗</EnquiryButton><SupportWidget/></EnquiryProvider></body>
+      <body><Analytics/><ShipCursor/><EnquiryProvider><StructuredData data={organizationSchema}/><Navbar/>{children}<FloatingEnquiryButton/><SupportWidget/></EnquiryProvider></body>
     </html>
   );
 }

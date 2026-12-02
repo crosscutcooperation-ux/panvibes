@@ -26,7 +26,10 @@ try {
   });
   const events = () => page.evaluate(() => window.dataLayer.filter(item => item.event === 'generate_lead'));
   const directEvents = () => page.evaluate(() => window.dataLayer.filter(item => Array.isArray(item) && item[0] === 'event' && item[1] === 'generate_lead'));
-  await page.getByRole('button', { name: 'Request a Bulk Quote' }).click();
+  await page.locator('.buyer-hero').getByRole('button', { name: 'Get Free Sample + Quote' }).click();
+  await page.getByLabel('Your name').waitFor();
+  assert.equal(await page.locator('.enquiry-dialog label').count(), 5, 'Product popup has only five fields');
+  assert.equal(await page.getByLabel('Product required').inputValue(), 'Moringa Leaf Powder');
   const submit = page.getByRole('button', { name: 'Submit enquiry' });
   await submit.click();
   assert.equal(requests, 0, 'Browser validation must stop empty submissions');
@@ -52,6 +55,7 @@ try {
   assert.deepEqual(await events(), [], 'Click and pending response must not track');
   release.resolve(); release = undefined;
   await page.getByRole('status').filter({ hasText: `Enquiry saved. Reference: ${reference}` }).waitFor();
+  await page.getByText('Thanks — our team will send your quote within 24 hours.', { exact: true }).waitFor();
   assert.deepEqual(await events(), [{ event: 'generate_lead', enquiry_ref: reference }]);
   assert.equal((await directEvents()).length, 1);
   assert.equal((await directEvents())[0][2].enquiry_ref, reference);

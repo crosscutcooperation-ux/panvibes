@@ -31,7 +31,7 @@ export const buyerGuides: BuyerGuide[] = [
       ] },
       { heading: 'Send a complete ginger sourcing enquiry', paragraphs: [
         'Tell PanVibes Exim your company, ginger form, grade, mesh or cut-size requirement, quantity, application, delivery city and country, packaging and required documents. The team reviews availability, sample arrangements and commercial terms before confirming a quotation.',
-        'PanVibes Exim is based in Navi Mumbai, India. Shipping coverage is limited to India, the UK, the USA, Europe and the UAE. For Europe, specify the country and city so that the actual delivery requirement can be reviewed.',
+        'PanVibes Exim is based in Navi Mumbai, India. We serve buyers worldwide, with primary focus on India, UK, USA, Europe & UAE. For Europe, specify the country and city so that the actual delivery requirement can be reviewed.',
       ] },
     ],
   },
@@ -57,7 +57,7 @@ export const buyerGuides: BuyerGuide[] = [
       ] },
       { heading: '4. Make the delivery terms comparable', paragraphs: [
         'Include the delivery city and country, not just the market name. Agree freight scope, delivery responsibilities and commercial terms with the team. When comparing offers, identify whether packaging, testing, transport and other required services are included or quoted separately.',
-        'PanVibes Exim ships only to India, the UK, the USA, Europe and the UAE. Product eligibility, documentation and logistics are reviewed for each order. A European enquiry should name the actual country and delivery city.',
+        'PanVibes Exim serves buyers worldwide, with primary focus on India, UK, USA, Europe & UAE. Product eligibility, documentation and logistics are reviewed for each order. A European enquiry should name the actual country and delivery city.',
       ] },
       { heading: '5. Review the supplier’s reply before ordering', paragraphs: [
         'A useful reply should make clear which requirement can be met, which documents are available, the quoted specification and quantity, and the items awaiting confirmation. Resolve any difference between your RFQ, the sample, the specification and the quotation before agreeing an order.',

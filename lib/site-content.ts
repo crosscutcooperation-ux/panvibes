@@ -13,7 +13,7 @@ export const company = {
   phones: ["+91 86554 81884"],
   heroTitle: "Your Vision, Our Expert Execution",
   heroDescription:
-    "Dehydrated vegetables, spices, moringa, makhana and fruit powders for international B2B buyers.",
+    "Dehydrated vegetables, spices, moringa, makhana and fruit powders for B2B buyers worldwide.",
   tagline: "Faster. Reliable. Global.",
   overview: [
     "PanVibes Exim connects Indian suppliers with buyers worldwide, with primary focus on India, UK, USA, Europe & UAE, supporting food, nutrition, wellness and sustainable agriculture businesses.",

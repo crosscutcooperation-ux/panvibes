@@ -31,14 +31,14 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
 
 export const organizationSchema = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': organizationId,
-  name: company.name, legalName: company.legalName, url: siteUrl,
-  description: 'India-based B2B supplier and exporter of food ingredients, with a separate industrial chemical portfolio.',
+  name: 'PanVibes Exim Private Limited', legalName: 'PanVibes Exim Private Limited', alternateName: company.name, url: siteUrl,
+  description: 'India-based B2B supplier and exporter of bulk food ingredients — makhana (fox nuts), turmeric, dry ginger, moringa, dehydrated vegetables and fruits, spices and more.',
   logo: `${siteUrl}/images/panvibes-logo-transparent.png`, email: company.email,
   telephone: company.phones[0],
   areaServed: shippingAreaSchema,
-  address: { '@type': 'PostalAddress', streetAddress: 'W-2106, Akshar Business Park, Sector 25, Vashi', addressLocality: 'Navi Mumbai', addressRegion: 'Maharashtra', postalCode: '400703', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Plot 3, Office W-2106, 2nd Floor, Akshar Business Park, Vashi', addressLocality: 'Navi Mumbai', addressRegion: 'Maharashtra', postalCode: '400703', addressCountry: 'IN' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'Export sales', email: company.email, telephone: company.phones[0], availableLanguage: 'English' },
-  sameAs: [...companySocialLinks.map(({ href }) => href), 'https://www.youtube.com/@panvibes6161'],
+  sameAs: [...companySocialLinks.map(({ href }) => href), 'https://www.youtube.com/@panvibes6161', 'https://www.indiamart.com/panvibesexim/', 'https://www.panvibesexim.co.in'],
   founder: { '@type': 'Person', name: company.founderName },
   subjectOf: { '@type': 'AboutPage', '@id': `${siteUrl}/about#webpage`, url: `${siteUrl}/about` },
 };

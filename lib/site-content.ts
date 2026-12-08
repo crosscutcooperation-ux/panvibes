@@ -3,7 +3,7 @@ import { shippingMarkets } from './shipping';
 // Company content with shipping coverage updated by the owner on 18 October 2026.
 export const company = {
   name: "PanVibes Exim",
-  legalName: "PanVibes Exim Pvt Ltd",
+  legalName: "PanVibes Exim Pvt. Ltd.",
   founderName: "Prakash Mewada",
   copyrightYear: 2025,
   email: "omkar@panvibes.com",
@@ -13,7 +13,7 @@ export const company = {
   phones: ["+91 86554 81884"],
   heroTitle: "Your Vision, Our Expert Execution",
   heroDescription:
-    "Dehydrated vegetables, spices, moringa, makhana and fruit powders for B2B buyers worldwide.",
+    "PanVibes Exim supplies dehydrated vegetables, spices, moringa, makhana and fruit powders for B2B buyers worldwide.",
   tagline: "Faster. Reliable. Global.",
   overview: [
     "PanVibes Exim connects Indian suppliers with buyers worldwide, with primary focus on India, UK, USA, Europe & UAE, supporting food, nutrition, wellness and sustainable agriculture businesses.",

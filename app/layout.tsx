@@ -44,7 +44,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body><Analytics/><ShipCursor/><EnquiryProvider><StructuredData data={organizationSchema}/><Navbar/>{children}<FloatingEnquiryButton/><SupportWidget/></EnquiryProvider></body>
+      <head><StructuredData data={organizationSchema}/></head>
+      <body><Analytics/><ShipCursor/><EnquiryProvider><Navbar/>{children}<FloatingEnquiryButton/><SupportWidget/></EnquiryProvider></body>
     </html>
   );
 }

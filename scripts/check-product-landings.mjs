@@ -23,8 +23,13 @@ try {
 
    await page.locator('.enquiry-global-button').click();
    await page.getByLabel('Your name').waitFor();
-   assert.equal(await page.locator('.enquiry-dialog label').count(),5);
+   assert.equal(await page.locator('.enquiry-dialog label').count(),7);
    assert.ok(await page.getByLabel('Product required').inputValue());
+   assert.ok(await page.getByLabel('Company name').getAttribute('required') !== null);
+   assert.deepEqual(await page.getByLabel('Business type').locator('option').allTextContents(), ['Select your business type', 'Importer', 'Distributor', 'Manufacturer', 'Retailer', 'Other']);
+   await page.getByText('Request an evaluation sample and a bulk quote.', { exact: false }).waitFor();
+   await page.getByText('Evaluation samples are available to registered importers, distributors and manufacturers.', { exact: false }).waitFor();
+   assert.equal(await page.getByRole('button', { name: 'Get Free Sample + Quote' }).count(), 0);
    assert.ok(await page.locator('.enquiry-dialog input[name="website"]').count(),'Honeypot retained');
    await page.getByRole('button',{name:'Close enquiry form'}).click();
    console.log('PASS',slug,width,await page.locator('.buyer-hero h1').innerText());

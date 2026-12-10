@@ -15,6 +15,9 @@ try {
   let requests = 0, status = 400, body = { error: 'Test validation rejection' }, release;
   await page.route('**/api/enquiries', async route => {
     requests++;
+    const submitted = route.request().postDataJSON();
+    assert.equal(submitted.company, 'Verification Imports');
+    assert.equal(submitted.businessType, 'Importer');
     if (release) await new Promise(resolve => { release.resolve = resolve; });
     await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
   });
@@ -26,17 +29,23 @@ try {
   });
   const events = () => page.evaluate(() => window.dataLayer.filter(item => item.event === 'generate_lead'));
   const directEvents = () => page.evaluate(() => window.dataLayer.filter(item => Array.isArray(item) && item[0] === 'event' && item[1] === 'generate_lead'));
-  await page.locator('.buyer-hero').getByRole('button', { name: 'Get Free Sample + Quote' }).click();
+  await page.locator('.buyer-hero').getByRole('button', { name: 'Request Sample + Quote' }).click();
   await page.getByLabel('Your name').waitFor();
-  assert.equal(await page.locator('.enquiry-dialog label').count(), 5, 'Product popup has only five fields');
+  assert.equal(await page.locator('.enquiry-dialog label').count(), 7, 'Product popup has seven required fields');
   assert.equal(await page.getByLabel('Product required').inputValue(), 'Moringa Leaf Powder');
   const submit = page.getByRole('button', { name: 'Submit enquiry' });
   await submit.click();
   assert.equal(requests, 0, 'Browser validation must stop empty submissions');
   await page.getByLabel('Your name').fill('Browser Verification');
+  await page.getByLabel('Company name').fill('Verification Imports');
+  await page.getByLabel('Business type').selectOption('Importer');
   await page.getByLabel('Email address').fill('verification@example.invalid');
   await page.getByLabel('Your country').fill('India');
   await page.getByLabel('Quantity & unit').fill('25 kg');
+  await page.getByLabel('Company name').fill('');
+  await submit.click();
+  assert.equal(requests, 0, 'Company name is required');
+  await page.getByLabel('Company name').fill('Verification Imports');
   await submit.click();
   await page.getByRole('alert').filter({ hasText: 'Test validation rejection' }).waitFor();
   assert.deepEqual(await events(), [], 'Server rejection must not track');

@@ -42,3 +42,5 @@
  .range-row[data-sector='food'] .range-types { padding-bottom:155px; }
  .enquiry-global-button { right:14px;bottom:calc(145px + env(safe-area-inset-bottom)); }
 }
+
+.enquiry-form .evaluation-sample-note { margin:0;font:12px/1.7 Helvetica,sans-serif;color:#526d84; }

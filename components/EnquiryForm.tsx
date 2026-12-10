@@ -2,6 +2,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { company, services } from '@/lib/site-content';
 import { shippingCoverage } from '@/lib/shipping';
+import { businessTypes } from '@/lib/enquiry-data';
 import { trackLead } from '@/lib/analytics';
 import { getEnquiryCaptchaToken } from '@/lib/enquiry-captcha-client';
 import Script from 'next/script';
@@ -28,7 +29,7 @@ export default function EnquiryForm({ query = "", compact = false }: { query?: s
     if (submitting) return;
     const data = new FormData(event.currentTarget);
     const fields = [
-      ['Enquiry', 'service'], ['Request', 'purpose'], ['Name', 'name'], ['Company', 'company'], ['Your country', 'buyerCountry'],
+      ['Enquiry', 'service'], ['Request', 'purpose'], ['Name', 'name'], ['Company', 'company'], ['Business type', 'businessType'], ['Your country', 'buyerCountry'],
       ['Email', 'email'], ['WhatsApp / phone', 'phone'], ['Product required', 'product'], ['Grade / form', 'grade'],
       ['Quantity & unit', 'quantity'], ['Application', 'application'], ['Delivery destination (country / city)', 'destinationDetails'],
       ['Purchase frequency', 'frequency'], ['Required tests / certifications', 'certifications'],
@@ -55,11 +56,12 @@ export default function EnquiryForm({ query = "", compact = false }: { query?: s
   return <form className="contact-form enquiry-form" onSubmit={prepare} onChange={() => { setDraft(''); setReference(''); setError(''); requestId.current = null; }} aria-busy={submitting}>
     {recaptchaSiteKey && <Script src={`https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(recaptchaSiteKey)}`} strategy="afterInteractive" />}
     <fieldset className="enquiry-fieldset" disabled={submitting}>
-    {compact && <><input type="hidden" name="service" value="Product sourcing" /><input type="hidden" name="purpose" value={prefill('purpose') || 'Free sample & quotation'} /></>}
+    {compact && <><input type="hidden" name="service" value="Product sourcing" /><input type="hidden" name="purpose" value={prefill('purpose') || 'Evaluation sample & quotation'} /></>}
     <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
-    <p className="contact-form-wide contact-form-note">{compact ? "Request a free sample and a bulk quote. Our team will respond within 24 hours." : shippingCoverage} Submit your requirement to save it for the PanVibes team. You will receive an enquiry reference on this screen.</p>
+    <p className="contact-form-wide contact-form-note">{compact ? "Request an evaluation sample and a bulk quote. Our team will respond within 24 hours." : shippingCoverage} Submit your requirement to save it for the PanVibes team. You will receive an enquiry reference on this screen.</p>
     <label>Your name <span>*</span><input name="name" autoComplete="name" required maxLength={100} placeholder="Full name" /></label>
-    {!compact && <label>Company<input name="company" autoComplete="organization" maxLength={150} placeholder="Your organisation" /></label>}
+    <label>{compact ? 'Company name' : 'Company'} {compact && <span>*</span>}<input name="company" autoComplete="organization" required={compact} maxLength={150} placeholder="Your organisation" /></label>
+    {compact && <label>Business type <span>*</span><select name="businessType" required defaultValue=""><option value="" disabled>Select your business type</option>{businessTypes.map(type => <option key={type} value={type}>{type}</option>)}</select></label>}
     <label>Email address <span>*</span><input name="email" type="email" autoComplete="email" required maxLength={180} placeholder="you@company.com" /></label>
     {!compact && <label>WhatsApp / phone<input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Include country code" /></label>}
     <label>Your country <span>*</span><input name="buyerCountry" autoComplete="country-name" required maxLength={100} placeholder="Where you are based" /></label>
@@ -74,6 +76,7 @@ export default function EnquiryForm({ query = "", compact = false }: { query?: s
     {!compact && <label>Required tests / certifications<input name="certifications" maxLength={250} placeholder="e.g. Organic scope, COA, residue report" /></label>}
     {!compact && <label className="contact-form-wide">Additional requirements<textarea name="message" maxLength={3000} rows={3} placeholder="Packaging, delivery date, specifications or any other requirements…" /></label>}
     <div className="contact-form-action"><p>Your details are saved for our team when you submit.</p><button className="contact-submit" type="submit" disabled={submitting}>{submitting ? 'Saving enquiry…' : 'Submit enquiry'} <span aria-hidden="true">↗</span></button></div>
+    {compact && <p className="contact-form-wide evaluation-sample-note">Evaluation samples are available to registered importers, distributors and manufacturers. Sample product is complimentary; courier charges are borne by the buyer and are adjusted against the first confirmed order.</p>}
     </fieldset>
     {error && <p className="contact-form-wide enquiry-error" role="alert">{error} You can also email <a href={`mailto:${company.email}`}>{company.email}</a>.</p>}
     {draft && <div className="contact-draft" ref={result} tabIndex={-1} role="status"><strong>Enquiry saved. Reference: {reference}</strong>{compact && <p className="enquiry-success-message">Thanks — our team will send your quote within 24 hours.</p>}<p>{emailDelivery === 'sent' ? 'Your enquiry has been saved and emailed to the PanVibes team.' : 'Your enquiry has been saved. The team can review it in their dashboard; email delivery is pending.'} Keep this reference for follow-up. You can also send or copy an email summary below.</p><pre className="contact-draft-preview">{draft}</pre><a href={`mailto:${company.email}?subject=${encodeURIComponent(`B2B enquiry — ${subject}`)}&body=${encodeURIComponent(draft)}`}>Open email draft ↗</a><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(draft); setCopyStatus('Copied. Paste the enquiry into your email.'); } catch { setCopyStatus('Copy was unavailable. Select the draft text above to copy it manually.'); } }}>Copy enquiry</button><small>{company.email}</small>{copyStatus && <p>{copyStatus}</p>}</div>}
